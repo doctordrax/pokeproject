@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dw1x41bqep7mt"]
+
+[ext_resource type="PackedScene" uid="uid://ciwikbkykd5w2" path="res://player/player.tscn" id="1_qv31u"]
+
+[node name="Main" type="Node2D" unique_id=1705536633]
+
+[node name="Background" type="ColorRect" parent="." unique_id=623789511]
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.21568628, 0.6509804, 0.33333334, 1)
+
+[node name="Player" parent="." unique_id=2049731815 instance=ExtResource("1_qv31u")]
+position = Vector2(160, 90)
