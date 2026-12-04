@@ -2,9 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://buotqjnijjjrs" path="res://art/bw/48049.png" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://bgabbjb156fqq" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Resource" uid="uid://dcd6vugwqofqt" path="res://data/characters/blue_boy.tres" id="2_g1dw6"]
 
 [node name="Player" type="Node2D" unique_id=2049731815]
 script = ExtResource("1_rkbax")
+sheet = ExtResource("2_g1dw6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=798167280]
 texture = ExtResource("1_oul6g")

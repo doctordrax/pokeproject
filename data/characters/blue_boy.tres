@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CharacterSheet" format=3 uid="uid://dcd6vugwqofqt"]
+
+[ext_resource type="Script" uid="uid://dsfxffjv2cegg" path="res://player/CharacterSheet.gd" id="1_lrbtx"]
+[ext_resource type="Texture2D" uid="uid://buotqjnijjjrs" path="res://art/bw/48049.png" id="2_0sen6"]
+
+[resource]
+script = ExtResource("1_lrbtx")
+texture = ExtResource("2_0sen6")
+up = Array[Vector2i]([Vector2i(352, 0), Vector2i(384, 0), Vector2i(384, 0)])
+upMirror = Array[bool]([false, false, true])
+right = Array[Vector2i]([Vector2i(352, 32), Vector2i(384, 32), Vector2i(416, 32)])
+rightMirror = Array[bool]([true, true, true])
+down = Array[Vector2i]([Vector2i(416, 0), Vector2i(448, 0), Vector2i(448, 0)])
+downMirror = Array[bool]([false, false, true])
+left = Array[Vector2i]([Vector2i(352, 32), Vector2i(384, 32), Vector2i(416, 32)])
+metadata/_custom_type_script = "uid://dsfxffjv2cegg"

@@ -6,11 +6,11 @@ const TILE_SIZE := 16
 const RETRY_SECONDS := 0.04
 const RUN_STEP_SECONDS := GlobalMovement.STEP_SECONDS/2
 const MOVE_ACTIONS: Array[StringName] = [&"move_up", &"move_right", &"move_down", &"move_left"]
-const FRAME_SIZE := Vector2(32, 32)
 
 @export var startTile:= Vector2i(10,6)
 @export var startFacing: GlobalMovement.Dir = GlobalMovement.Dir.DOWN
 @export var mapSize := Vector2i(20,11)
+@export var sheet: CharacterSheet
 
 var tile: Vector2i
 var facing: GlobalMovement.Dir
@@ -22,6 +22,7 @@ var stepSeconds := GlobalMovement.STEP_SECONDS
 var fromPos := Vector2.ZERO
 var toPos := Vector2.ZERO
 var keepWalking := false
+var walkState := CharacterWalk.new()
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -30,6 +31,8 @@ func _ready() -> void:
 	tile = startTile
 	facing = startFacing
 	position = tileToPos(tile)
+	sprite.texture = sheet.texture
+	sprite.offset = Vector2(-sheet.frameSize.x / 2.0, -sheet.frameSize.y)
 	pose()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -45,6 +48,7 @@ func _process(delta: float) -> void:
 				setMoveState(MoveState.IDLE)
 				keepWalking = true
 				idle()
+	pose()
 				
 # check movement inputs				
 func idle() -> void:
@@ -76,7 +80,6 @@ func tryMove(dir: GlobalMovement.Dir, inStop: bool, running:bool) -> void:
 			delay = result.cooldown
 		GlobalMovement.Moved.BLOCK:
 			delay = RETRY_SECONDS
-	pose()
 
 # set movement state & restart timer		
 func setMoveState(next: MoveState) -> void:
@@ -107,15 +110,9 @@ func heldDirection () -> int:
 func isRunning() -> bool:
 	return Input.is_action_pressed(&"ui_cancel", true)
 	
+# which animation frame go get
 func pose() -> void:
-	sprite.region_rect = Rect2(standingFrame(facing), FRAME_SIZE)
-	sprite.flip_h = facing == GlobalMovement.Dir.RIGHT
+	var column := walkState.frame(position / TILE_SIZE, moveState == MoveState.WALK, sheet.walkFrame, sheet.framePerTile)
+	sprite.region_rect = sheet.region(facing, column)
+	sprite.flip_h = sheet.mirrored(facing, column)
 	
-func standingFrame(dir: GlobalMovement.Dir) -> Vector2:
-	match dir:
-		GlobalMovement.Dir.UP:
-			return Vector2(352, 0)
-		GlobalMovement.Dir.DOWN:
-			return Vector2(416, 0)
-		_:
-			return Vector2(352, 32)
